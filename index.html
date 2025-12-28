@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malware Detection System - Scroll Presentation</title>
+    <style>
+        /* Modern Cyber Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0D3B66; }
+        ::-webkit-scrollbar-thumb { background: #C1121F; border-radius: 5px; }
+
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            background-color: #f1f5f9; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            scroll-behavior: smooth;
+        }
+
+        /* Container for the slides */
+        .slide-container {
+            margin: 40px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 60px; /* Space between slides */
+        }
+
+        .slide-wrapper {
+            width: 1280px;  /* Matches your slide design */
+            height: 720px; /* Matches your slide design */
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+        }
+
+        /* Fixed Page Indicator */
+        #pageIndicator {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: #0D3B66; /* Cyber Blue */
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-left: 5px solid #C1121F; /* Cyber Red accent */
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .label {
+            font-size: 0.65rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pageIndicator">
+        <span class="label">Current Section</span>
+        PAGE <span id="currentPage">1</span> / 18
+    </div>
+
+    <div class="slide-container" id="mainDeck">
+        <iframe src="page1.html" class="slide-wrapper" data-index="1"></iframe>
+        <iframe src="page2.html" class="slide-wrapper" data-index="2"></iframe>
+        <iframe src="page3.html" class="slide-wrapper" data-index="3"></iframe>
+        <iframe src="page4.html" class="slide-wrapper" data-index="4"></iframe>
+        <iframe src="page5.html" class="slide-wrapper" data-index="5"></iframe>
+        <iframe src="page6.html" class="slide-wrapper" data-index="6"></iframe>
+        <iframe src="page7.html" class="slide-wrapper" data-index="7"></iframe>
+        <iframe src="page8.html" class="slide-wrapper" data-index="8"></iframe>
+        <iframe src="page9.html" class="slide-wrapper" data-index="9"></iframe>
+        <iframe src="page10.html" class="slide-wrapper" data-index="10"></iframe>
+        <iframe src="page11.html" class="slide-wrapper" data-index="11"></iframe>
+        <iframe src="page12.html" class="slide-wrapper" data-index="12"></iframe>
+        <iframe src="page13.html" class="slide-wrapper" data-index="13"></iframe>
+        <iframe src="page14.html" class="slide-wrapper" data-index="14"></iframe>
+        <iframe src="page15.html" class="slide-wrapper" data-index="15"></iframe>
+        <iframe src="page16.html" class="slide-wrapper" data-index="16"></iframe>
+        <iframe src="page17.html" class="slide-wrapper" data-index="17"></iframe>
+        <iframe src="page18.html" class="slide-wrapper" data-index="18"></iframe>
+    </div>
+
+    <script>
+        const iframes = document.querySelectorAll('.slide-wrapper');
+        const pageSpan = document.getElementById('currentPage');
+
+        // Intersection Observer detects which slide is 50% visible in the viewport
+        const observerOptions = {
+            root: null,
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    pageSpan.innerText = entry.target.getAttribute('data-index');
+                }
+            });
+        }, observerOptions);
+
+        iframes.forEach(iframe => observer.observe(iframe));
+    </script>
+
+</body>
+</html>

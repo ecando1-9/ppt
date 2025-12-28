@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Existing Solutions</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Custom Colors */
+        .cyber-blue { color: #0D3B66; }
+        .bg-cyber-blue { background-color: #0D3B66; }
+        .cyber-red { color: #C1121F; }
+        .bg-cyber-red { background-color: #C1121F; }
+        .border-cyber-blue { border-color: #0D3B66; }
+        .border-cyber-red { border-color: #C1121F; }
+        
+        .hero-text { font-family: 'Montserrat', sans-serif; }
+        
+        /* Table Styling */
+        .comparison-table {
+            border-spacing: 0;
+            width: 100%;
+            border-collapse: separate;
+            border-radius: 6px 6px 0 0;
+            overflow: hidden;
+        }
+        
+        .comparison-table th {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        .comparison-table td {
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .pattern-bg {
+            background-image: radial-gradient(#0D3B66 0.5px, transparent 0.5px), radial-gradient(#0D3B66 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.03;
+        }
+
+        .limitation-card {
+            transition: all 0.3s ease;
+        }
+        
+        .limitation-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Pattern -->
+<div class="absolute inset-0 pattern-bg z-0 pointer-events-none"></div>
+<!-- Top Decoration Bar -->
+<div class="w-full h-2 bg-cyber-blue relative z-10">
+<div class="absolute top-0 right-0 h-full w-1/4 bg-cyber-red"></div>
+</div>
+<!-- Header -->
+<header class="px-16 pt-8 pb-4 z-10 flex justify-between items-end border-b border-gray-100 bg-white bg-opacity-90">
+<div>
+<h1 class="text-4xl font-extrabold cyber-blue hero-text tracking-tight uppercase">Existing Solutions</h1>
+<div class="h-1.5 w-24 bg-cyber-red mt-2 rounded-full"></div>
+</div>
+<div class="flex items-center text-gray-400">
+<i class="fas fa-balance-scale mr-2"></i>
+<span class="text-sm font-semibold uppercase tracking-wider">Comparative Analysis</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-16 py-6 z-10 flex flex-col justify-between">
+<!-- Table Section -->
+<div class="w-full mb-6">
+<div class="bg-white rounded-t-xl shadow-md border border-gray-200 overflow-hidden">
+<table class="comparison-table w-full">
+<thead>
+<tr class="bg-cyber-blue text-white">
+<th class="py-4 px-6 text-left w-1/4 text-sm font-bold uppercase">Solution</th>
+<th class="py-4 px-6 text-center w-1/4 text-sm font-bold uppercase">Processing Speed</th>
+<th class="py-4 px-6 text-center w-1/4 text-sm font-bold uppercase">RAM Usage</th>
+<th class="py-4 px-6 text-center w-1/4 text-sm font-bold uppercase">Cost</th>
+</tr>
+</thead>
+<tbody class="text-gray-700">
+<!-- ClamAV -->
+<tr class="hover:bg-blue-50 transition-colors">
+<td class="py-4 px-6 font-bold text-gray-800 flex items-center">
+<i class="fas fa-shield-virus text-gray-400 mr-3"></i>
+                                    ClamAV
+                                </td>
+<td class="py-4 px-6 text-center">~45 ms</td>
+<td class="py-4 px-6 text-center">256 MB</td>
+<td class="py-4 px-6 text-center text-green-600 font-bold">Free</td>
+</tr>
+<!-- Windows Defender -->
+<tr class="bg-gray-50 hover:bg-blue-50 transition-colors">
+<td class="py-4 px-6 font-bold text-gray-800 flex items-center">
+<i class="fab fa-windows text-blue-400 mr-3"></i>
+                                    Windows Defender
+                                </td>
+<td class="py-4 px-6 text-center">~150 ms</td>
+<td class="py-4 px-6 text-center text-yellow-600">512 MB</td>
+<td class="py-4 px-6 text-center text-green-600 font-bold">Built-in</td>
+</tr>
+<!-- Kaspersky -->
+<tr class="hover:bg-blue-50 transition-colors">
+<td class="py-4 px-6 font-bold text-gray-800 flex items-center">
+<i class="fas fa-key text-green-500 mr-3"></i>
+                                    Kaspersky
+                                </td>
+<td class="py-4 px-6 text-center text-red-500">~200 ms</td>
+<td class="py-4 px-6 text-center text-red-500">1 GB</td>
+<td class="py-4 px-6 text-center text-red-500 font-bold">$$$</td>
+</tr>
+<!-- VirusTotal -->
+<tr class="bg-gray-50 hover:bg-blue-50 transition-colors">
+<td class="py-4 px-6 font-bold text-gray-800 flex items-center">
+<i class="fas fa-cloud text-blue-300 mr-3"></i>
+                                    VirusTotal
+                                </td>
+<td class="py-4 px-6 text-center text-green-600">Fast (Cloud)</td>
+<td class="py-4 px-6 text-center text-gray-400 italic">Cloud-based</td>
+<td class="py-4 px-6 text-center">Free / Paid</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Limitations Section -->
+<div class="flex-1 flex flex-col">
+<div class="flex items-center mb-4">
+<div class="bg-red-100 p-2 rounded-lg mr-3">
+<i class="fas fa-exclamation-triangle text-cyber-red text-lg"></i>
+</div>
+<h3 class="text-xl font-bold text-gray-800">Current Limitations</h3>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<!-- Limitation 1 -->
+<div class="limitation-card bg-red-50 border-l-4 border-cyber-red p-4 rounded-r-lg">
+<div class="flex items-start">
+<i class="fas fa-times-circle text-cyber-red mt-1 mr-3 text-lg"></i>
+<div>
+<p class="font-bold text-gray-800 mb-1">Proprietary Nature</p>
+<p class="text-sm text-gray-600">Most commercial engines are closed-source, limiting academic transparency and customizability.</p>
+</div>
+</div>
+</div>
+<!-- Limitation 2 -->
+<div class="limitation-card bg-red-50 border-l-4 border-cyber-red p-4 rounded-r-lg">
+<div class="flex items-start">
+<i class="fas fa-times-circle text-cyber-red mt-1 mr-3 text-lg"></i>
+<div>
+<p class="font-bold text-gray-800 mb-1">Heavy Resource Usage</p>
+<p class="text-sm text-gray-600">Requires 512MB to 1GB RAM, making them unsuitable for IoT or legacy hardware.</p>
+</div>
+</div>
+</div>
+<!-- Limitation 3 -->
+<div class="limitation-card bg-red-50 border-l-4 border-cyber-red p-4 rounded-r-lg">
+<div class="flex items-start">
+<i class="fas fa-times-circle text-cyber-red mt-1 mr-3 text-lg"></i>
+<div>
+<p class="font-bold text-gray-800 mb-1">High Latency</p>
+<p class="text-sm text-gray-600">Detection times range from 45ms to 200ms per file, causing bottlenecks in bulk scanning.</p>
+</div>
+</div>
+</div>
+<!-- Limitation 4 -->
+<div class="limitation-card bg-red-50 border-l-4 border-cyber-red p-4 rounded-r-lg">
+<div class="flex items-start">
+<i class="fas fa-times-circle text-cyber-red mt-1 mr-3 text-lg"></i>
+<div>
+<p class="font-bold text-gray-800 mb-1">Connectivity Dependent</p>
+<p class="text-sm text-gray-600">Many modern solutions (like VirusTotal) require constant internet access to function.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-gray-50 border-t border-gray-200 py-4 px-16 flex items-center justify-between z-10 mt-auto">
+<p class="text-xs text-gray-400 font-medium">Malware Detection System | 2025-2026</p>
+<div class="flex space-x-2">
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-cyber-blue"></div>
+</div>
+</footer>
+</div>
+</body>
+</html>

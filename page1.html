@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Title Slide</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Custom Colors */
+        .cyber-blue { color: #0D3B66; }
+        .bg-cyber-blue { background-color: #0D3B66; }
+        .cyber-red { color: #C1121F; }
+        .bg-cyber-red { background-color: #C1121F; }
+        .border-cyber-blue { border-color: #0D3B66; }
+
+        .pattern-bg {
+            background-image: radial-gradient(#0D3B66 0.5px, transparent 0.5px), radial-gradient(#0D3B66 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.03;
+        }
+
+        .hero-text { font-family: 'Montserrat', sans-serif; }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Pattern -->
+<div class="absolute inset-0 pattern-bg z-0 pointer-events-none"></div>
+<!-- Top Decoration Bar -->
+<div class="w-full h-2 bg-cyber-blue relative z-10">
+<div class="absolute top-0 right-0 h-full w-1/3 bg-cyber-red"></div>
+</div>
+<!-- Header Section: Department & Year -->
+<header class="w-full pt-8 px-16 flex justify-between items-center z-10">
+<div class="flex items-center text-gray-600">
+<i class="fas fa-shield-halved text-2xl mr-3 cyber-blue"></i>
+<p class="text-sm font-semibold tracking-wide uppercase text-gray-500">Cyber Security Project</p>
+</div>
+<div class="bg-gray-100 rounded-full px-6 py-1">
+<p class="text-sm font-bold text-gray-600">Academic Year: 2025 - 2026</p>
+</div>
+</header>
+<!-- Main Content Section -->
+<main class="flex-1 flex flex-col justify-center px-16 z-10">
+<!-- Title Block -->
+<div class="border-l-8 border-cyber-blue pl-8 mb-12">
+<h1 class="text-6xl font-extrabold hero-text cyber-blue leading-tight mb-4">
+                    Low-Resource Malware Detection<br/> Using Cryptographic Hashing
+                </h1>
+<h2 class="text-3xl font-bold text-gray-700 mb-4">
+                    Using Hash-Based Signature Matching
+                </h2>
+<p class="text-xl cyber-red font-medium italic">
+                    A Lightweight Approach for Resource-Constrained Environments
+                </p>
+</div>
+<!-- Presenters Grid -->
+<div class="grid grid-cols-2 gap-12 mt-4">
+<!-- Students Column -->
+<div class="bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-cyber-blue group-hover:bg-cyber-red transition-colors duration-300"></div>
+<p class="text-xs uppercase font-bold text-gray-400 mb-4 tracking-wider">Project Associates</p>
+<div class="mb-3">
+<p class="text-lg font-bold text-gray-800">N. YuvaKiran Reddy</p>
+<p class="text-sm text-gray-500">Roll No. 22691A3760</p>
+</div>
+<div>
+<p class="text-lg font-bold text-gray-800">A. Reddy Bharath</p>
+<p class="text-sm text-gray-500">Roll No. 22691A3732</p>
+</div>
+</div>
+<!-- Guide Column -->
+<div class="bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-cyber-red group-hover:bg-cyber-blue transition-colors duration-300"></div>
+<p class="text-xs uppercase font-bold text-gray-400 mb-4 tracking-wider">Project Guidance</p>
+<div class="flex items-start">
+<div class="bg-white p-2 rounded-full mr-4 border border-gray-200 text-cyber-blue">
+<i class="fas fa-user-tie text-xl"></i>
+</div>
+<div>
+<p class="text-xl font-bold text-gray-800">M. Sri Lakshmi Preethi</p>
+<p class="text-sm text-gray-600 mt-1"> Associate Professor<br/>Department of Computer Science<br/>and Engineering (Cyber Security)</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer: Institute Details -->
+<footer class="w-full bg-gray-50 border-t border-gray-200 py-6 px-16 flex items-center justify-between z-10">
+<div class="flex items-center">
+<!-- Placeholder for Logo -->
+<div class="h-12 w-12 bg-cyber-blue rounded-lg flex items-center justify-center text-white mr-4 shadow-md">
+<i class="fas fa-university text-2xl"></i>
+</div>
+<div>
+<p class="text-lg font-bold cyber-blue leading-none">Madanapalle Institute of Technology &amp; Science</p>
+<p class="text-xs text-gray-500 mt-1 font-medium">(Affiliated to JNTUA &amp; Approved by AICTE)</p>
+</div>
+</div>
+<div class="text-right">
+<div class="flex items-center justify-end text-gray-500 mb-1">
+<i class="fas fa-map-marker-alt text-cyber-red mr-2 text-sm"></i>
+<p class="text-sm font-medium">Madanapalle-Kadiri Road kurabalakota Mandal, Madanapalle-517325
+
+
+</p>
+</div>
+<p class="text-xs text-gray-400 uppercase tracking-wide">Andhra Pradesh, India</p>
+</div>
+</footer>
+<!-- Bottom Decoration -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-blue-900 to-blue-600"></div>
+</div>
+</body>
+</html>

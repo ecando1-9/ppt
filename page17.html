@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Any Queries?</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Custom Colors */
+        .cyber-blue { color: #0D3B66; }
+        .bg-cyber-blue { background-color: #0D3B66; }
+        .cyber-red { color: #C1121F; }
+        .bg-cyber-red { background-color: #C1121F; }
+        .text-cyber-red { color: #C1121F; }
+        .border-cyber-blue { border-color: #0D3B66; }
+        
+        .hero-text { font-family: 'Montserrat', sans-serif; }
+        
+        .pattern-bg {
+            background-image: radial-gradient(#0D3B66 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0;
+            opacity: 0.03;
+        }
+
+        /* Q&A Section Styles */
+        .qa-icon-large {
+            font-size: 8rem;
+            color: #f1f5f9;
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            z-index: 0;
+        }
+
+        .topic-list {
+            position: relative;
+            z-index: 1;
+        }
+
+        .topic-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: all 0.2s ease;
+        }
+
+        .topic-item:hover {
+            transform: translateX(8px);
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+
+        .topic-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background-color: #f1f5f9;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .topic-item:hover .topic-icon {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .topic-text {
+            font-weight: 500;
+            color: #334155;
+            font-size: 1rem;
+        }
+
+        /* Contact Card Styles */
+        .contact-section {
+            background-color: #f8fafc;
+            border-radius: 16px;
+            padding: 32px;
+            height: 100%;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-header {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #0D3B66;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+
+        .faculty-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #C1121F;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .student-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #0D3B66;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .role-badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            display: inline-block;
+        }
+
+        .badge-faculty { background-color: #fef2f2; color: #b91c1c; }
+        .badge-student { background-color: #eff6ff; color: #1e40af; }
+
+        .contact-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1e293b;
+        }
+
+        .contact-detail {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-icon {
+            width: 20px;
+            text-align: center;
+            margin-right: 8px;
+            color: #94a3b8;
+        }
+
+        .decoration-circle {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #C1121F;
+            opacity: 0.05;
+            bottom: -50px;
+            right: -50px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Pattern -->
+<div class="absolute inset-0 pattern-bg z-0 pointer-events-none"></div>
+<!-- Top Decoration Bar -->
+<div class="w-full h-2 bg-cyber-blue relative z-10">
+<div class="absolute top-0 right-0 h-full w-1/4 bg-cyber-red"></div>
+</div>
+<!-- Header -->
+<header class="px-16 pt-8 pb-4 z-10 flex justify-between items-end border-b border-gray-100 bg-white bg-opacity-90">
+<div>
+<h1 class="text-4xl font-extrabold cyber-blue hero-text tracking-tight uppercase">Any Queries?</h1>
+<div class="h-1.5 w-24 bg-cyber-red mt-2 rounded-full"></div>
+</div>
+<div class="flex items-center text-gray-400">
+<i class="fas fa-comments mr-2"></i>
+<span class="text-sm font-semibold uppercase tracking-wider">Discussion &amp; Feedback</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-16 py-8 z-10 grid grid-cols-2 gap-16">
+<!-- Left Column: Invitation & Topics -->
+<div class="flex flex-col justify-center relative">
+<i class="fas fa-question-circle qa-icon-large"></i>
+<div class="mb-8 relative z-10">
+<h2 class="text-3xl font-bold text-gray-800 mb-4 hero-text">
+                    We welcome your questions!
+                </h2>
+<p class="text-lg text-gray-600 leading-relaxed">
+                    Thank you for your attention. We are happy to discuss any aspect of our research and implementation.
+                </p>
+</div>
+<div class="topic-list">
+<p class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">Suggested Discussion Topics</p>
+<!-- Topic 1 -->
+<div class="topic-item">
+<div class="topic-icon">
+<i class="fas fa-server"></i>
+</div>
+<span class="topic-text">System Architecture &amp; Design</span>
+</div>
+<!-- Topic 2 -->
+<div class="topic-item">
+<div class="topic-icon">
+<i class="fas fa-tachometer-alt"></i>
+</div>
+<span class="topic-text">Performance Metrics &amp; Benchmarks</span>
+</div>
+<!-- Topic 3 -->
+<div class="topic-item">
+<div class="topic-icon">
+<i class="fas fa-code"></i>
+</div>
+<span class="topic-text">Implementation &amp; Code Details</span>
+</div>
+<!-- Topic 4 -->
+<div class="topic-item">
+<div class="topic-icon">
+<i class="fas fa-rocket"></i>
+</div>
+<span class="topic-text">Future Enhancements &amp; Research</span>
+</div>
+<!-- Topic 5 -->
+<div class="topic-item">
+<div class="topic-icon">
+<i class="fas fa-network-wired"></i>
+</div>
+<span class="topic-text">Practical Deployment Scenarios</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Contact Information -->
+<div class="contact-section">
+<div class="decoration-circle"></div>
+<div class="contact-header">
+<i class="fas fa-address-card mr-3 text-cyber-red"></i>
+                Contact Information
+            </div>
+<!-- Faculty Card -->
+<div class="faculty-card relative z-10">
+<span class="role-badge badge-faculty">Project Guide</span>
+<h3 class="contact-name">M. Sri Lakshmi Preethi</h3>
+<div class="contact-detail">
+<div class="contact-icon"><i class="fas fa-university"></i></div>
+<span>Dept. of CSE (Cyber Security)</span>
+</div>
+<div class="contact-detail">
+<div class="contact-icon"><i class="fas fa-envelope"></i></div>
+<span>preethinaveen22@gmail.com</span>
+</div>
+</div>
+<!-- Students Card -->
+<div class="student-card relative z-10">
+<span class="role-badge badge-student">Project Team</span>
+<div class="mb-4">
+<h3 class="contact-name">N. YuvaKiran Reddy</h3>
+<div class="contact-detail">
+<div class="contact-icon"><i class="fas fa-id-badge"></i></div>
+<span>Roll No: 22691A3760</span>
+</div>
+</div>
+<div>
+<h3 class="contact-name">A. Reddy Bharath</h3>
+<div class="contact-detail">
+<div class="contact-icon"><i class="fas fa-id-badge"></i></div>
+<span>Roll No: 22691A3732</span>
+</div>
+</div>
+</div>
+<div class="mt-8 text-center text-sm text-gray-400 relative z-10">
+<p>Madanapalle Institute of Technology &amp; Science</p>
+<p>Andhra Pradesh, India</p>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-gray-50 border-t border-gray-200 py-4 px-16 flex items-center justify-between z-10">
+<p class="text-xs text-gray-400 font-medium">Malware Detection System | 2025-2026</p>
+<div class="flex space-x-2">
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-cyber-blue"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+</div>
+</footer>
+</div>
+</body>
+</html>

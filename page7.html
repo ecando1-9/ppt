@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Proposed System</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Custom Colors */
+        .cyber-blue { color: #0D3B66; }
+        .bg-cyber-blue { background-color: #0D3B66; }
+        .cyber-red { color: #C1121F; }
+        .bg-cyber-red { background-color: #C1121F; }
+        .border-cyber-blue { border-color: #0D3B66; }
+        .border-cyber-red { border-color: #C1121F; }
+        
+        .hero-text { font-family: 'Montserrat', sans-serif; }
+        
+        .pattern-bg {
+            background-image: radial-gradient(#0D3B66 0.5px, transparent 0.5px), radial-gradient(#0D3B66 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.03;
+        }
+
+        /* Advantage Card Styling */
+        .adv-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .adv-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-left-color: #C1121F;
+        }
+
+        /* Module Item Styling */
+        .module-item {
+            position: relative;
+        }
+        .module-line {
+            position: absolute;
+            left: 24px;
+            top: 48px;
+            bottom: -16px;
+            width: 2px;
+            background-color: #e5e7eb;
+            z-index: 0;
+        }
+        .module-item:last-child .module-line {
+            display: none;
+        }
+        .module-number {
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Pattern -->
+<div class="absolute inset-0 pattern-bg z-0 pointer-events-none"></div>
+<!-- Top Decoration Bar -->
+<div class="w-full h-2 bg-cyber-blue relative z-10">
+<div class="absolute top-0 right-0 h-full w-1/4 bg-cyber-red"></div>
+</div>
+<!-- Header -->
+<header class="px-16 pt-8 pb-4 z-10 flex justify-between items-end border-b border-gray-100 bg-white bg-opacity-90">
+<div>
+<h1 class="text-4xl font-extrabold cyber-blue hero-text tracking-tight uppercase">Proposed System</h1>
+<div class="h-1.5 w-24 bg-cyber-red mt-2 rounded-full"></div>
+</div>
+<div class="flex items-center text-gray-400">
+<i class="fas fa-cogs mr-2"></i>
+<span class="text-sm font-semibold uppercase tracking-wider">System Overview</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-16 py-8 z-10 grid grid-cols-2 gap-16">
+<!-- Left Column: Key Advantages -->
+<div class="flex flex-col h-full">
+<div class="flex items-center mb-6">
+<div class="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center mr-3 border border-green-100">
+<i class="fas fa-check-double text-green-600 text-lg"></i>
+</div>
+<h2 class="text-2xl font-bold text-gray-800 hero-text">Key Advantages</h2>
+</div>
+<div class="flex flex-col space-y-4 flex-1 justify-center">
+<!-- Advantage 1 -->
+<div class="adv-card bg-white p-4 rounded-lg shadow-sm border-l-4 border-cyber-blue flex items-center">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex-shrink-0 flex items-center justify-center mr-4">
+<i class="fas fa-bolt text-cyber-blue"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-lg">Ultra-Fast Detection</p>
+<p class="text-sm text-gray-500">8-13 ms per file (vs 45-200ms)</p>
+</div>
+<i class="fas fa-check-circle text-green-500 ml-auto text-xl"></i>
+</div>
+<!-- Advantage 2 -->
+<div class="adv-card bg-white p-4 rounded-lg shadow-sm border-l-4 border-cyber-blue flex items-center">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex-shrink-0 flex items-center justify-center mr-4">
+<i class="fas fa-microchip text-cyber-blue"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-lg">Low Resource Footprint</p>
+<p class="text-sm text-gray-500">Only 128 MB RAM required</p>
+</div>
+<i class="fas fa-check-circle text-green-500 ml-auto text-xl"></i>
+</div>
+<!-- Advantage 3 -->
+<div class="adv-card bg-white p-4 rounded-lg shadow-sm border-l-4 border-cyber-blue flex items-center">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex-shrink-0 flex items-center justify-center mr-4">
+<i class="fas fa-bullseye text-cyber-blue"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-lg">High Accuracy</p>
+<p class="text-sm text-gray-500">99.2% Detection, 0.5% False Positive</p>
+</div>
+<i class="fas fa-check-circle text-green-500 ml-auto text-xl"></i>
+</div>
+<!-- Advantage 4 -->
+<div class="adv-card bg-white p-4 rounded-lg shadow-sm border-l-4 border-cyber-blue flex items-center">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex-shrink-0 flex items-center justify-center mr-4">
+<i class="fas fa-shield-alt text-cyber-blue"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-lg">Transparent &amp; Offline</p>
+<p class="text-sm text-gray-500">No data leakage, fully auditable</p>
+</div>
+<i class="fas fa-check-circle text-green-500 ml-auto text-xl"></i>
+</div>
+<!-- Advantage 5 -->
+<div class="adv-card bg-white p-4 rounded-lg shadow-sm border-l-4 border-cyber-blue flex items-center">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex-shrink-0 flex items-center justify-center mr-4">
+<i class="fab fa-osi text-cyber-blue"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-lg">Free &amp; Open Source</p>
+<p class="text-sm text-gray-500">Academic-friendly implementation</p>
+</div>
+<i class="fas fa-check-circle text-green-500 ml-auto text-xl"></i>
+</div>
+</div>
+</div>
+<!-- Right Column: Core Modules -->
+<div class="flex flex-col h-full bg-gray-50 rounded-xl border border-gray-200 p-6 relative overflow-hidden">
+<!-- Background Decoration -->
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-100 rounded-full opacity-30"></div>
+<div class="flex items-center mb-6 relative z-10">
+<div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center mr-3 border border-red-100">
+<i class="fas fa-cubes text-cyber-red text-lg"></i>
+</div>
+<h2 class="text-2xl font-bold text-gray-800 hero-text">5 Core Modules</h2>
+</div>
+<div class="flex flex-col justify-center flex-1 space-y-6 relative z-10 pl-2">
+<!-- Module 1 -->
+<div class="module-item flex items-start">
+<div class="module-line"></div>
+<div class="module-number w-12 h-12 rounded-lg bg-cyber-blue text-white flex items-center justify-center shadow-md flex-shrink-0 font-bold text-xl border-2 border-white">
+                            1
+                        </div>
+<div class="ml-4 pt-1">
+<h3 class="font-bold text-gray-800 text-lg">File Input &amp; Validation</h3>
+<p class="text-sm text-gray-600 mt-1">Handles file queuing, size checks, and type verification before processing.</p>
+</div>
+</div>
+<!-- Module 2 -->
+<div class="module-item flex items-start">
+<div class="module-line"></div>
+<div class="module-number w-12 h-12 rounded-lg bg-white text-cyber-blue flex items-center justify-center shadow-sm flex-shrink-0 font-bold text-xl border-2 border-cyber-blue">
+                            2
+                        </div>
+<div class="ml-4 pt-1">
+<h3 class="font-bold text-gray-800 text-lg">Hash Computation</h3>
+<p class="text-sm text-gray-600 mt-1">Generates unique SHA-256 and MD5 cryptographic digests for each file.</p>
+</div>
+</div>
+<!-- Module 3 -->
+<div class="module-item flex items-start">
+<div class="module-line"></div>
+<div class="module-number w-12 h-12 rounded-lg bg-white text-cyber-blue flex items-center justify-center shadow-sm flex-shrink-0 font-bold text-xl border-2 border-cyber-blue">
+                            3
+                        </div>
+<div class="ml-4 pt-1">
+<h3 class="font-bold text-gray-800 text-lg">Database Management</h3>
+<p class="text-sm text-gray-600 mt-1">Optimized SQLite storage for rapid signature retrieval and updates.</p>
+</div>
+</div>
+<!-- Module 4 -->
+<div class="module-item flex items-start">
+<div class="module-line"></div>
+<div class="module-number w-12 h-12 rounded-lg bg-white text-cyber-blue flex items-center justify-center shadow-sm flex-shrink-0 font-bold text-xl border-2 border-cyber-blue">
+                            4
+                        </div>
+<div class="ml-4 pt-1">
+<h3 class="font-bold text-gray-800 text-lg">Tiered Matching Algorithm</h3>
+<p class="text-sm text-gray-600 mt-1">Multi-stage comparison logic prioritizing speed (SHA-256) then coverage (Fuzzy).</p>
+</div>
+</div>
+<!-- Module 5 -->
+<div class="module-item flex items-start">
+<div class="module-number w-12 h-12 rounded-lg bg-cyber-red text-white flex items-center justify-center shadow-md flex-shrink-0 font-bold text-xl border-2 border-white">
+                            5
+                        </div>
+<div class="ml-4 pt-1">
+<h3 class="font-bold text-gray-800 text-lg">Result Classification</h3>
+<p class="text-sm text-gray-600 mt-1">Final reporting module determining Malicious, Suspicious, or Safe status.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-gray-50 border-t border-gray-200 py-4 px-16 flex items-center justify-between z-10">
+<p class="text-xs text-gray-400 font-medium">Malware Detection System | 2025-2026</p>
+<div class="flex space-x-2">
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-cyber-blue"></div>
+</div>
+</footer>
+</div>
+</body>
+</html>

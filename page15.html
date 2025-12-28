@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Future Work</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Custom Colors */
+        .cyber-blue { color: #0D3B66; }
+        .bg-cyber-blue { background-color: #0D3B66; }
+        .cyber-red { color: #C1121F; }
+        .bg-cyber-red { background-color: #C1121F; }
+        .text-cyber-red { color: #C1121F; }
+        
+        .hero-text { font-family: 'Montserrat', sans-serif; }
+        
+        .pattern-bg {
+            background-image: radial-gradient(#0D3B66 0.5px, transparent 0.5px), radial-gradient(#0D3B66 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.03;
+        }
+
+        /* Future Card Styles */
+        .future-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #f1f5f9;
+            padding: 20px;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+        .future-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #cbd5e1;
+        }
+
+        .future-card:hover .card-icon-box {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card-icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.0rem;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.80rem;
+            color: #64748b;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #f1f5f9;
+            font-size: 0.70rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Card Variants */
+        .variant-rocket .card-icon-box { background-color: #fff1f2; color: #e11d48; }
+        .variant-rocket .card-footer { color: #e11d48; }
+        .variant-rocket:hover { border-bottom: 4px solid #e11d48; }
+
+        .variant-poly .card-icon-box { background-color: #f0fdf4; color: #16a34a; }
+        .variant-poly .card-footer { color: #16a34a; }
+        .variant-poly:hover { border-bottom: 4px solid #16a34a; }
+
+        .variant-cloud .card-icon-box { background-color: #eff6ff; color: #2563eb; }
+        .variant-cloud .card-footer { color: #2563eb; }
+        .variant-cloud:hover { border-bottom: 4px solid #2563eb; }
+
+        .variant-threat .card-icon-box { background-color: #fffbeb; color: #d97706; }
+        .variant-threat .card-footer { color: #d97706; }
+        .variant-threat:hover { border-bottom: 4px solid #d97706; }
+
+        .variant-adversary .card-icon-box { background-color: #f5f3ff; color: #7c3aed; }
+        .variant-adversary .card-footer { color: #7c3aed; }
+        .variant-adversary:hover { border-bottom: 4px solid #7c3aed; }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Pattern -->
+<div class="absolute inset-0 pattern-bg z-0 pointer-events-none"></div>
+<!-- Top Decoration Bar -->
+<div class="w-full h-2 bg-cyber-blue relative z-10">
+<div class="absolute top-0 right-0 h-full w-1/4 bg-cyber-red"></div>
+</div>
+<!-- Header -->
+<header class="px-16 pt-8 pb-4 z-10 flex justify-between items-end border-b border-gray-100 bg-white bg-opacity-90">
+<div>
+<h1 class="text-4xl font-extrabold cyber-blue hero-text tracking-tight uppercase">Future Work</h1>
+<div class="h-1.5 w-24 bg-cyber-red mt-2 rounded-full"></div>
+</div>
+<div class="flex items-center text-gray-400">
+<i class="fas fa-road mr-2"></i>
+<span class="text-sm font-semibold uppercase tracking-wider">Development Roadmap</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-16 py-8 z-10 flex flex-col justify-center">
+<p class="text-gray-500 mb-6 font-medium text-center max-w-4xl mx-auto">
+                Proposed enhancements to extend the system's capabilities against evolving cybersecurity threats and enterprise-scale requirements.
+            </p>
+<!-- Top Row: 3 Items -->
+<div class="grid grid-cols-3 gap-6 mb-6">
+<!-- Item 1: Zero-Day -->
+<div class="future-card variant-rocket">
+<div class="card-icon-box">
+<i class="fas fa-rocket"></i>
+</div>
+<h3 class="card-title">Zero-Day Detection</h3>
+<p class="card-desc">
+                    Integration of Machine Learning models (Random Forest/SVM) and behavioral analysis to identify unknown threats based on feature extraction rather than signatures.
+                </p>
+<div class="card-footer">
+<i class="fas fa-brain mr-2"></i> ML Integration
+                </div>
+</div>
+<!-- Item 2: Polymorphic -->
+<div class="future-card variant-poly">
+<div class="card-icon-box">
+<i class="fas fa-project-diagram"></i>
+</div>
+<h3 class="card-title">Polymorphic Detection</h3>
+<p class="card-desc">
+                    Implementation of advanced fuzzy hashing (SSDEEP) and code similarity algorithms to detect mutating malware variants that bypass exact hash matching.
+                </p>
+<div class="card-footer">
+<i class="fas fa-fingerprint mr-2"></i> Heuristic Analysis
+                </div>
+</div>
+<!-- Item 3: Cloud -->
+<div class="future-card variant-cloud">
+<div class="card-icon-box">
+<i class="fas fa-cloud-upload-alt"></i>
+</div>
+<h3 class="card-title">Cloud Integration</h3>
+<p class="card-desc">
+                    Transition to a scalable cloud-native architecture enabling centralized signature management, real-time database updates, and distributed scanning agents.
+                </p>
+<div class="card-footer">
+<i class="fas fa-server mr-2"></i> Enterprise Scale
+                </div>
+</div>
+</div>
+<!-- Bottom Row: 2 Items (Centered) -->
+<div class="grid grid-cols-2 gap-6 px-32">
+<!-- Item 4: Threat Intel -->
+<div class="future-card variant-threat">
+<div class="card-icon-box">
+<i class="fas fa-bolt"></i>
+</div>
+<h3 class="card-title">Threat Intelligence</h3>
+<p class="card-desc">
+                    API integration with global threat feeds and SIEM systems to provide real-time alerts, context awareness, and proactive defense mechanisms.
+                </p>
+<div class="card-footer">
+<i class="fas fa-rss mr-2"></i> Real-time Feeds
+                </div>
+</div>
+<!-- Item 5: Adversarial -->
+<div class="future-card variant-adversary">
+<div class="card-icon-box">
+<i class="fas fa-shield-alt"></i>
+</div>
+<h3 class="card-title">Adversarial Research</h3>
+<p class="card-desc">
+                    Research into evasion resistance techniques to harden the scanner against metamorphic code structures and anti-analysis tricks used by advanced malware.
+                </p>
+<div class="card-footer">
+<i class="fas fa-lock mr-2"></i> Hardening
+                </div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-gray-50 border-t border-gray-200 py-4 px-16 flex items-center justify-between z-10">
+<p class="text-xs text-gray-400 font-medium">Malware Detection System | 2025-2026</p>
+<div class="flex space-x-2">
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-cyber-blue"></div>
+</div>
+</footer>
+</div>
+</body>
+</html>

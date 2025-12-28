@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Comparison vs Competitors</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Custom Colors */
+        .cyber-blue { color: #0D3B66; }
+        .bg-cyber-blue { background-color: #0D3B66; }
+        .cyber-red { color: #C1121F; }
+        .bg-cyber-red { background-color: #C1121F; }
+        .text-cyber-red { color: #C1121F; }
+        
+        .hero-text { font-family: 'Montserrat', sans-serif; }
+        
+        .pattern-bg {
+            background-image: radial-gradient(#0D3B66 0.5px, transparent 0.5px), radial-gradient(#0D3B66 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.03;
+        }
+
+        /* Table Styling */
+        .comp-table {
+            border-spacing: 0;
+            width: 100%;
+            border-collapse: separate;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comp-table th {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.03em;
+            background-color: #0D3B66;
+            color: white;
+            padding: 16px;
+            text-transform: uppercase;
+            font-size: 0.80rem;
+            font-weight: 700;
+        }
+
+        .comp-table td {
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        .comp-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Our System Row Highlight */
+        .our-row {
+            background-color: #f0f9ff;
+            position: relative;
+        }
+        
+        .our-row td {
+            border-top: 2px solid #3b82f6;
+            border-bottom: 2px solid #3b82f6 !important;
+        }
+        
+        .our-row td:first-child {
+            border-left: 2px solid #3b82f6;
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+        }
+        
+        .our-row td:last-child {
+            border-right: 2px solid #3b82f6;
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        /* Advantage Cards */
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .adv-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .adv-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: #0D3B66;
+        }
+
+        .adv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 100%;
+            background-color: #C1121F;
+        }
+
+        .stat-highlight {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #0D3B66;
+        }
+        
+        .check-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: px;
+            font-size: 0.8rem;
+            color: #4b5563;
+        }
+        .comp-table td {
+            padding: 14px;
+            font-size: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.80rem;   /* 🔽 reduce font size */
+}
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Pattern -->
+<div class="absolute inset-0 pattern-bg z-0 pointer-events-none"></div>
+<!-- Top Decoration Bar -->
+<div class="w-full h-2 bg-cyber-blue relative z-10">
+<div class="absolute top-0 right-0 h-full w-1/4 bg-cyber-red"></div>
+</div>
+<!-- Header -->
+<header class="px-16 pt-8 pb-4 z-10 flex justify-between items-end border-b border-gray-100 bg-white bg-opacity-90">
+<div>
+<h1 class="text-4xl font-extrabold cyber-blue hero-text tracking-tight uppercase">Comparison vs Competitors</h1>
+<div class="h-1.5 w-24 bg-cyber-red mt-2 rounded-full"></div>
+</div>
+<div class="flex items-center text-gray-400">
+<i class="fas fa-balance-scale-right mr-2"></i>
+<span class="text-sm font-semibold uppercase tracking-wider">Benchmarking</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-16 py-8 z-10 flex flex-col justify-between">
+<!-- Comparison Matrix -->
+<div class="mb-8">
+<h2 class="text-lg font-bold text-gray-700 mb-4 flex items-center">
+<i class="fas fa-table mr-2 text-cyber-blue"></i> Performance Matrix
+                </h2>
+<div class="bg-white rounded-xl shadow-sm">
+<table class="comp-table">
+<thead>
+<tr>
+<th class="text-left w-1/4">Solution</th>
+<th class="text-center">Speed (Latency)</th>
+<th class="text-center">Accuracy</th>
+<th class="text-center">RAM Usage</th>
+<th class="text-center">Cost</th>
+</tr>
+</thead>
+<tbody class="text-gray-700">
+<!-- Our System (Highlighted) -->
+<tr class="our-row transform scale-[1.01] shadow-md z-10">
+<td class="font-bold text-gray-900 flex items-center">
+<div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3 text-blue-600">
+<i class="fas fa-shield-alt"></i>
+</div>
+<div>
+<p>Our System</p>
+<p class="text-[0.65rem] text-blue-600 font-bold uppercase tracking-wide">Proposed</p>
+</div>
+</td>
+<td class="text-center font-bold text-green-600">~ 8 ms</td>
+<td class="text-center font-bold text-gray-900">99.2%</td>
+<td class="text-center font-bold text-green-600">128 MB</td>
+<td class="text-center font-bold text-blue-600">Free</td>
+</tr>
+<!-- ClamAV -->
+<tr class="hover:bg-gray-50">
+<td class="font-medium flex items-center">
+<i class="fas fa-ghost text-gray-400 mr-3 ml-2"></i> ClamAV
+                                </td>
+<td class="text-center">~ 45 ms</td>
+<td class="text-center">95.0%</td>
+<td class="text-center">256 MB</td>
+<td class="text-center text-green-600 font-medium">Free</td>
+</tr>
+<!-- Windows Defender -->
+<tr class="hover:bg-gray-50 bg-gray-50">
+<td class="font-medium flex items-center">
+<i class="fab fa-windows text-blue-300 mr-3 ml-2"></i> Windows Defender
+                                </td>
+<td class="text-center">~ 150 ms</td>
+<td class="text-center">97.0%</td>
+<td class="text-center text-yellow-600">512 MB</td>
+<td class="text-center text-gray-500 italic">Built-in</td>
+</tr>
+<!-- Kaspersky -->
+<tr class="hover:bg-gray-50">
+<td class="font-medium flex items-center">
+<i class="fas fa-key text-green-300 mr-3 ml-2"></i> Kaspersky
+                                </td>
+<td class="text-center text-red-400">~ 200 ms</td>
+<td class="text-center">98.0%</td>
+<td class="text-center text-red-400">1024 MB</td>
+<td class="text-center text-red-500 font-bold">$$$</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Advantages Section -->
+<div class="flex-1">
+<h2 class="text-lg font-bold text-gray-700 mb-4 flex items-center">
+<i class="fas fa-trophy mr-2 text-cyber-red"></i> Competitive Advantages
+                </h2>
+<div class="adv-grid">
+<!-- Speed Advantage -->
+<div class="adv-card">
+<div class="flex justify-between items-start mb-2">
+<div class="bg-blue-50 p-2 rounded-lg">
+<i class="fas fa-bolt text-cyber-blue text-xl"></i>
+</div>
+<span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded font-bold">Fastest</span>
+</div>
+<p class="text-gray-500 text-xs font-bold uppercase tracking-wide mb-1">Processing Speed</p>
+<p class="stat-highlight mb-3">5.6x <span class="text-lg font-medium text-gray-500">Faster</span></p>
+<ul class="check-list">
+<li><i class="fas fa-check text-green-500 mr-2"></i> vs ClamAV (45ms)</li>
+<li><i class="fas fa-check text-green-500 mr-2"></i> 18.75x vs Defender</li>
+</ul>
+</div>
+<!-- Efficiency Advantage -->
+<div class="adv-card">
+<div class="flex justify-between items-start mb-2">
+<div class="bg-purple-50 p-2 rounded-lg">
+<i class="fas fa-feather-alt text-purple-600 text-xl"></i>
+</div>
+<span class="bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded font-bold">Lightest</span>
+</div>
+<p class="text-gray-500 text-xs font-bold uppercase tracking-wide mb-1">Resource Efficiency</p>
+<p class="stat-highlight mb-3 text-purple-700">128 <span class="text-lg font-medium text-gray-500">MB RAM</span></p>
+<ul class="check-list">
+<li><i class="fas fa-check text-green-500 mr-2"></i> 4x lighter than Kaspersky</li>
+<li><i class="fas fa-check text-green-500 mr-2"></i> Runs on IoT/Legacy</li>
+</ul>
+</div>
+<!-- Accuracy Advantage -->
+<div class="adv-card">
+<div class="flex justify-between items-start mb-2">
+<div class="bg-green-50 p-2 rounded-lg">
+<i class="fas fa-bullseye text-green-600 text-xl"></i>
+</div>
+<span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded font-bold">Precise</span>
+</div>
+<p class="text-gray-500 text-xs font-bold uppercase tracking-wide mb-1">Detection Rate</p>
+<p class="stat-highlight mb-3 text-green-600">99.2% <span class="text-lg font-medium text-gray-500">Accuracy</span></p>
+<ul class="check-list">
+<li><i class="fas fa-check text-green-500 mr-2"></i> Top Open Source Score</li>
+<li><i class="fas fa-check text-green-500 mr-2"></i> 0.5% False Positive Rate</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-gray-50 border-t border-gray-200 py-4 px-16 flex items-center justify-between z-10 mt-auto">
+<p class="text-xs text-gray-400 font-medium">Malware Detection System | 2025-2026</p>
+<div class="flex space-x-2">
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-cyber-blue"></div>
+</div>
+</footer>
+</div>
+</body>
+</html>

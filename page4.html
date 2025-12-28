@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Introduction</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Custom Colors */
+        .cyber-blue { color: #0D3B66; }
+        .bg-cyber-blue { background-color: #0D3B66; }
+        .cyber-red { color: #C1121F; }
+        .bg-cyber-red { background-color: #C1121F; }
+        .border-cyber-blue { border-color: #0D3B66; }
+        .border-cyber-red { border-color: #C1121F; }
+
+        .pattern-bg {
+            background-image: radial-gradient(#0D3B66 0.5px, transparent 0.5px), radial-gradient(#0D3B66 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.03;
+        }
+
+        .hero-text { font-family: 'Montserrat', sans-serif; }
+        
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .stat-highlight {
+            background-color: rgba(193, 18, 31, 0.05);
+        }
+
+        .solution-highlight {
+            background-color: rgba(13, 59, 102, 0.05);
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Pattern -->
+<div class="absolute inset-0 pattern-bg z-0 pointer-events-none"></div>
+<!-- Top Decoration Bar -->
+<div class="w-full h-2 bg-cyber-blue relative z-10">
+<div class="absolute top-0 right-0 h-full w-1/3 bg-cyber-red"></div>
+</div>
+<!-- Header -->
+<header class="px-16 pt-8 pb-2 z-10 flex justify-between items-end border-b border-gray-100">
+<div>
+<h1 class="text-4xl font-extrabold cyber-blue hero-text tracking-tight uppercase">Introduction</h1>
+<div class="h-1.5 w-20 bg-cyber-red mt-2 rounded-full"></div>
+</div>
+<div class="flex items-center text-gray-400">
+<i class="fas fa-info-circle mr-2"></i>
+<span class="text-sm font-semibold uppercase tracking-wider">Problem &amp; Solution</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-16 py-8 z-10 grid grid-cols-2 gap-12">
+<!-- Left Column: The Challenge -->
+<div class="flex flex-col h-full">
+<div class="flex items-center mb-6">
+<div class="w-12 h-12 rounded-lg bg-red-50 flex items-center justify-center mr-4 shadow-sm border border-red-100">
+<i class="fas fa-virus text-2xl cyber-red"></i>
+</div>
+<div>
+<h2 class="text-2xl font-bold text-gray-800 hero-text">The Challenge</h2>
+<p class="text-sm text-gray-500 font-medium">Escalating Malware Threats</p>
+</div>
+</div>
+<!-- Stat Block -->
+<div class="stat-highlight border-l-4 border-cyber-red p-6 rounded-r-lg mb-8">
+<div class="flex items-baseline mb-2">
+<p class="text-5xl font-extrabold cyber-red mr-3">450,000+</p>
+<p class="text-lg font-bold text-gray-700">New Samples / Daily</p>
+</div>
+<p class="text-gray-600 leading-relaxed">
+                        The sheer volume of new malware makes manual analysis impossible, overwhelming traditional defense mechanisms.
+                    </p>
+</div>
+<!-- Problems List -->
+<div class="space-y-4 flex-1">
+<div class="flex items-start">
+<i class="fas fa-times-circle text-red-400 mt-1 mr-3 text-lg"></i>
+<div>
+<p class="font-bold text-gray-800">Rapid Evolution</p>
+<p class="text-gray-600 text-sm">Millions of variants generated annually to evade detection.</p>
+</div>
+</div>
+<div class="flex items-start">
+<i class="fas fa-times-circle text-red-400 mt-1 mr-3 text-lg"></i>
+<div>
+<p class="font-bold text-gray-800">Resource Heavy</p>
+<p class="text-gray-600 text-sm">Commercial solutions are proprietary, expensive, and consume high system resources (RAM/CPU).</p>
+</div>
+</div>
+<div class="flex items-start">
+<i class="fas fa-times-circle text-red-400 mt-1 mr-3 text-lg"></i>
+<div>
+<p class="font-bold text-gray-800">Academic Gap</p>
+<p class="text-gray-600 text-sm">Limited availability of transparent, academic-friendly detection systems for research.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Vertical Divider (Visual only, handled via grid gap usually, but let's add a line) -->
+<div class="absolute left-1/2 top-32 bottom-20 w-px bg-gray-200 hidden"></div>
+<!-- Right Column: Our Solution -->
+<div class="flex flex-col h-full bg-white rounded-xl shadow-sm border border-gray-100 p-6 relative overflow-hidden">
+<!-- Decorative background accent -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-full -mr-16 -mt-16 opacity-50 z-0"></div>
+<div class="relative z-10">
+<div class="flex items-center mb-6">
+<div class="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center mr-4 shadow-sm border border-blue-100">
+<i class="fas fa-shield-alt text-2xl cyber-blue"></i>
+</div>
+<div>
+<h2 class="text-2xl font-bold text-gray-800 hero-text">Our Solution</h2>
+<p class="text-sm text-gray-500 font-medium">Lightweight &amp; Efficient</p>
+</div>
+</div>
+<p class="text-gray-700 text-lg mb-8 leading-relaxed">
+                        A Python-based, locally deployable malware detection system using cryptographic hash-based signature matching with a custom tiered algorithm.
+                    </p>
+<!-- Features List -->
+<div class="space-y-5">
+<!-- Feature 1 -->
+<div class="flex items-center p-3 rounded-lg solution-highlight border border-blue-100">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-cyber-blue shadow-sm mr-4">
+<i class="fas fa-fingerprint"></i>
+</div>
+<div class="flex-1">
+<p class="font-bold text-gray-800">Signature Matching</p>
+<p class="text-sm text-gray-600">Uses SHA-256 (Primary) &amp; MD5 (Fallback)</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="flex items-center p-3 rounded-lg solution-highlight border border-blue-100">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-cyber-blue shadow-sm mr-4">
+<i class="fas fa-layer-group"></i>
+</div>
+<div class="flex-1">
+<p class="font-bold text-gray-800">Tiered Algorithm</p>
+<p class="text-sm text-gray-600">Optimized matching strategy for speed</p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="flex items-center p-3 rounded-lg solution-highlight border border-blue-100">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-cyber-blue shadow-sm mr-4">
+<i class="fas fa-hdd"></i>
+</div>
+<div class="flex-1">
+<p class="font-bold text-gray-800">Resource Optimized</p>
+<p class="text-sm text-gray-600">Low memory footprint (128 MB) &amp; Offline capable</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-gray-50 border-t border-gray-200 py-4 px-16 flex items-center justify-between z-10">
+<p class="text-xs text-gray-400 font-medium">Malware Detection System | 2025-2026</p>
+<div class="flex space-x-2">
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-cyber-blue"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+</div>
+</footer>
+</div>
+</body>
+</html>

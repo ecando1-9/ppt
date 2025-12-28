@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Architecture</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Custom Colors */
+        .cyber-blue { color: #0D3B66; }
+        .bg-cyber-blue { background-color: #0D3B66; }
+        .cyber-red { color: #C1121F; }
+        .bg-cyber-red { background-color: #C1121F; }
+        .border-cyber-blue { border-color: #0D3B66; }
+        .border-cyber-red { border-color: #C1121F; }
+        
+        .hero-text { font-family: 'Montserrat', sans-serif; }
+        
+        .pattern-bg {
+            background-image: radial-gradient(#0D3B66 0.5px, transparent 0.5px), radial-gradient(#0D3B66 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.03;
+        }
+
+        /* Flowchart Components */
+        .flow-node {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-top: 4px solid #0D3B66;
+        }
+
+        .flow-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .node-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        /* Connecting Lines (SVG) */
+        .connector-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .flow-arrow {
+            stroke: #cbd5e1;
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 8;
+            animation: dash 30s linear infinite;
+        }
+        
+        .flow-arrow-solid {
+            stroke: #94a3b8;
+            stroke-width: 2;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -1000;
+            }
+        }
+
+        /* Specific Node Styles */
+        .node-input { border-top-color: #64748b; }
+        .node-validation { border-top-color: #eab308; }
+        .node-hash { border-top-color: #3b82f6; }
+        .node-matching { border-top-color: #0D3B66; background-color: #f8fafc; border: 1px solid #e2e8f0; border-top: 4px solid #0D3B66; }
+        .node-db { border-top-color: #0D3B66; border-radius: 20px; }
+        .node-output { border-top-color: #C1121F; }
+
+        .tier-badge {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background: #e2e8f0;
+            color: #475569;
+            margin-bottom: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .inner-tier {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 6px 10px;
+            margin: 4px 0;
+            width: 90%;
+            display: flex;
+            align-items: center;
+            font-size: 0.8rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Pattern -->
+<div class="absolute inset-0 pattern-bg z-0 pointer-events-none"></div>
+<!-- Top Decoration Bar -->
+<div class="w-full h-2 bg-cyber-blue relative z-10">
+<div class="absolute top-0 right-0 h-full w-1/4 bg-cyber-red"></div>
+</div>
+<!-- Header -->
+<header class="px-16 pt-8 pb-4 z-10 flex justify-between items-end border-b border-gray-100 bg-white bg-opacity-90">
+<div>
+<h1 class="text-4xl font-extrabold cyber-blue hero-text tracking-tight uppercase">System Architecture</h1>
+<div class="h-1.5 w-24 bg-cyber-red mt-2 rounded-full"></div>
+</div>
+<div class="flex items-center text-gray-400">
+<i class="fas fa-sitemap mr-2"></i>
+<span class="text-sm font-semibold uppercase tracking-wider">Data Flow Diagram</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-16 py-8 relative">
+<!-- SVG Connectors Layer -->
+<svg class="connector-svg">
+<defs>
+<marker id="arrowhead" markerheight="7" markerwidth="10" orient="auto" refx="9" refy="3.5">
+<polygon fill="#94a3b8" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+<marker id="arrowhead-red" markerheight="7" markerwidth="10" orient="auto" refx="9" refy="3.5">
+<polygon fill="#C1121F" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+</defs>
+<!-- Path 1: Input to Validation -->
+<path class="flow-arrow-solid" d="M 160 250 L 260 250"></path>
+<!-- Path 2: Validation to Hash -->
+<path class="flow-arrow-solid" d="M 410 250 L 510 250"></path>
+<!-- Path 3: Hash to Matching -->
+<path class="flow-arrow-solid" d="M 660 250 L 760 250"></path>
+<!-- Path 4: Matching to Output -->
+<path class="flow-arrow-solid" d="M 1010 250 L 1110 250" style="stroke: #C1121F; marker-end: url(#arrowhead-red);"></path>
+<!-- Path 5: DB to Matching (Curved) -->
+<path class="flow-arrow" d="M 885 450 C 885 400, 885 400, 885 365" style="stroke-dasharray: 4;"></path>
+<circle cx="885" cy="450" fill="#0D3B66" r="4"></circle>
+<circle cx="885" cy="365" fill="#0D3B66" r="4"></circle>
+<!-- Feedback Loop (Optional visual) -->
+<path class="flow-arrow" d="M 1185 300 C 1185 550, 260 550, 100 300" style="opacity: 0.1; stroke: #C1121F;"></path>
+</svg>
+<!-- Grid Layout for Nodes -->
+<div class="grid grid-cols-12 gap-4 h-full relative z-20">
+<!-- Node 1: File Input -->
+<div class="col-span-2 flex flex-col items-center pt-24">
+<div class="flow-node node-input w-40 h-32 p-4">
+<div class="node-icon bg-gray-100 text-gray-600">
+<i class="fas fa-file-import"></i>
+</div>
+<h3 class="font-bold text-gray-800 text-sm">File Input Queue</h3>
+<p class="text-xs text-gray-500 mt-1">User / Auto Scan</p>
+</div>
+</div>
+<!-- Node 2: Validation -->
+<div class="col-span-2 flex flex-col items-center pt-24">
+<div class="flow-node node-validation w-40 h-32 p-4">
+<div class="node-icon bg-yellow-50 text-yellow-600">
+<i class="fas fa-filter"></i>
+</div>
+<h3 class="font-bold text-gray-800 text-sm">Validation</h3>
+<p class="text-xs text-gray-500 mt-1">Size Check<br/>Type Check</p>
+</div>
+</div>
+<!-- Node 3: Hash Computation -->
+<div class="col-span-2 flex flex-col items-center pt-24">
+<div class="flow-node node-hash w-40 h-32 p-4">
+<div class="node-icon bg-blue-50 text-blue-600">
+<i class="fas fa-calculator"></i>
+</div>
+<h3 class="font-bold text-gray-800 text-sm">Hash Engine</h3>
+<p class="text-xs text-gray-500 mt-1">SHA-256 (Main)<br/>MD5 (Fast)</p>
+</div>
+</div>
+<!-- Node 4: Tiered Matching (Large Central Node) -->
+<div class="col-span-3 flex flex-col items-center pt-10">
+<div class="flow-node node-matching w-64 h-64 p-4 justify-start">
+<div class="flex items-center justify-center w-full mb-2 border-b border-gray-200 pb-2">
+<div class="node-icon bg-indigo-50 text-cyber-blue w-8 h-8 text-sm mr-2 mb-0">
+<i class="fas fa-network-wired"></i>
+</div>
+<h3 class="font-bold text-cyber-blue text-sm">Tiered Matching</h3>
+</div>
+<!-- Internal Steps -->
+<div class="inner-tier border-l-4 border-green-500">
+<span class="w-6 font-bold text-green-600">T1</span>
+<span class="flex-1">SHA-256 Match</span>
+<i class="fas fa-bolt text-xs text-yellow-500"></i>
+</div>
+<div class="h-2 border-l-2 border-gray-300 ml-4 border-dashed"></div>
+<div class="inner-tier border-l-4 border-blue-500">
+<span class="w-6 font-bold text-blue-600">T2</span>
+<span class="flex-1">MD5 Fallback</span>
+</div>
+<div class="h-2 border-l-2 border-gray-300 ml-4 border-dashed"></div>
+<div class="inner-tier border-l-4 border-purple-500">
+<span class="w-6 font-bold text-purple-600">T3</span>
+<span class="flex-1">Fuzzy / Approx</span>
+<span class="text-xs text-gray-400 ml-1">Optional</span>
+</div>
+</div>
+<!-- Database Node (Connected below) -->
+<div class="mt-8 flow-node node-db w-48 h-24 p-3 flex-row bg-gray-800 border-none">
+<div class="node-icon bg-gray-700 text-blue-300 mr-3 mb-0">
+<i class="fas fa-database"></i>
+</div>
+<div class="text-left">
+<h3 class="font-bold text-white text-sm">SQLite DB</h3>
+<p class="text-xs text-gray-400">Signatures &amp; Indexes</p>
+</div>
+</div>
+</div>
+<!-- Node 5: Output/Classification -->
+<div class="col-span-3 flex flex-col items-center pt-24">
+<div class="flow-node node-output w-48 h-32 p-4">
+<div class="node-icon bg-red-50 text-cyber-red">
+<i class="fas fa-poll"></i>
+</div>
+<h3 class="font-bold text-gray-800 text-sm">Result Classification</h3>
+<div class="flex space-x-2 mt-2">
+<span class="px-2 py-1 bg-red-100 text-red-700 text-xs rounded font-bold">Malicious</span>
+<span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded font-bold">Safe</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Legend/Footer -->
+<div class="absolute bottom-4 left-16 right-16 flex justify-between items-center text-xs text-gray-400 border-t border-gray-100 pt-2">
+<div>
+<span class="mr-4"><i class="fas fa-arrow-right text-gray-400 mr-1"></i>Data Flow</span>
+<span><i class="fas fa-ellipsis-v text-gray-400 mr-1"></i>Database Lookup</span>
+</div>
+<div>System Architecture v1.0</div>
+</div>
+</main>
+</div>
+</body>
+</html>

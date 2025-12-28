@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Table of Contents</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Custom Colors */
+        .cyber-blue { color: #0D3B66; }
+        .bg-cyber-blue { background-color: #0D3B66; }
+        .cyber-red { color: #C1121F; }
+        .bg-cyber-red { background-color: #C1121F; }
+        .text-cyber-red { color: #C1121F; }
+        
+        .pattern-bg {
+            background-image: radial-gradient(#0D3B66 0.5px, transparent 0.5px), radial-gradient(#0D3B66 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.03;
+        }
+
+        .hero-text { font-family: 'Montserrat', sans-serif; }
+
+        .toc-item {
+            transition: all 0.2s ease;
+        }
+        
+        .toc-number {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Pattern -->
+<div class="absolute inset-0 pattern-bg z-0 pointer-events-none"></div>
+<!-- Header -->
+<header class="px-16 pt-8 pb-4 z-10 flex justify-between items-end border-b border-gray-100 bg-white bg-opacity-90">
+<div>
+<h1 class="text-4xl font-extrabold cyber-blue hero-text tracking-tight uppercase">Contents</h1>
+<div class="h-1.5 w-20 bg-cyber-red mt-2 rounded-full"></div>
+</div>
+<div class="flex items-center text-gray-400">
+<i class="fas fa-list-ul mr-2"></i>
+<span class="text-sm font-semibold uppercase tracking-wider">Presentation Outline</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-16 py-8 z-10 flex flex-col justify-center">
+<div class="grid grid-cols-2 gap-x-20 gap-y-4 h-full">
+<!-- Left Column -->
+<div class="flex flex-col justify-between space-y-2">
+<!-- Item 1 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-gray-50 border-l-4 border-cyber-blue shadow-sm">
+<div class="w-10 h-10 flex items-center justify-center bg-white rounded-full text-cyber-blue shadow-sm mr-4">
+<span class="toc-number text-lg">01</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-bold text-gray-800">Abstract</p>
+</div>
+<i class="fas fa-file-alt text-gray-300"></i>
+</div>
+<!-- Item 2 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">02</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Introduction &amp; Problem Statement</p>
+</div>
+<i class="fas fa-info-circle text-gray-300"></i>
+</div>
+<!-- Item 3 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">03</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Literature Survey</p>
+</div>
+<i class="fas fa-book text-gray-300"></i>
+</div>
+<!-- Item 4 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">04</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Existing System with Limitations</p>
+</div>
+<i class="fas fa-desktop text-gray-300"></i>
+</div>
+<!-- Item 5 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">05</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Proposed System with Advantages</p>
+</div>
+<i class="fas fa-cogs text-gray-300"></i>
+</div>
+<!-- Item 6 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">06</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">System Architecture &amp; Methodology</p>
+</div>
+<i class="fas fa-sitemap text-gray-300"></i>
+</div>
+<!-- Item 7 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">07</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Tiered Matching Algorithm</p>
+</div>
+<i class="fas fa-code-branch text-gray-300"></i>
+</div>
+<!-- Item 8 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">08</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Results and Performance Analysis</p>
+</div>
+<i class="fas fa-chart-bar text-gray-300"></i>
+</div>
+</div>
+<!-- Right Column -->
+<div class="flex flex-col justify-between space-y-2">
+<!-- Item 9 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">09</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Comparison with Existing Solutions</p>
+</div>
+<i class="fas fa-balance-scale text-gray-300"></i>
+</div>
+<!-- Item 10 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">10</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Hardware/Software Specifications</p>
+</div>
+<i class="fas fa-server text-gray-300"></i>
+</div>
+<!-- Item 11 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">11</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Advantages &amp; Limitations</p>
+</div>
+<i class="fas fa-thumbs-up text-gray-300"></i>
+</div>
+<!-- Item 12 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">12</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Practical Applications</p>
+</div>
+<i class="fas fa-briefcase text-gray-300"></i>
+</div>
+<!-- Item 13 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">13</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Future Work</p>
+</div>
+<i class="fas fa-rocket text-gray-300"></i>
+</div>
+<!-- Item 14 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">14</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Conclusion</p>
+</div>
+<i class="fas fa-flag-checkered text-gray-300"></i>
+</div>
+<!-- Item 15 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">15</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Any Queries?</p>
+</div>
+<i class="fas fa-question-circle text-gray-300"></i>
+</div>
+<!-- Item 16 -->
+<div class="toc-item flex items-center p-3 rounded-lg bg-white border border-gray-100 hover:border-blue-100 hover:shadow-md">
+<div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 mr-4">
+<span class="toc-number text-lg">16</span>
+</div>
+<div class="flex-1">
+<p class="text-lg font-medium text-gray-700">Thank You</p>
+</div>
+<i class="fas fa-handshake text-gray-300"></i>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Decoration -->
+<div class="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-blue-900 to-blue-700"></div>
+</div>
+</body>
+</html>

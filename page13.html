@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advantages &amp; Limitations</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Custom Colors */
+        .cyber-blue { color: #0D3B66; }
+        .bg-cyber-blue { background-color: #0D3B66; }
+        .cyber-red { color: #C1121F; }
+        .bg-cyber-red { background-color: #C1121F; }
+        .text-cyber-red { color: #C1121F; }
+        .border-cyber-blue { border-color: #0D3B66; }
+        .border-cyber-red { border-color: #C1121F; }
+        
+        .hero-text { font-family: 'Montserrat', sans-serif; }
+        
+        .pattern-bg {
+            background-image: radial-gradient(#0D3B66 0.5px, transparent 0.5px), radial-gradient(#0D3B66 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.03;
+        }
+
+        /* Column Headers */
+        .col-header {
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .header-adv {
+            background-color: #f0fdf4;
+            color: #15803d;
+            border-left: 5px solid #16a34a;
+        }
+
+        .header-limit {
+            background-color: #fef2f2;
+            color: #b91c1c;
+            border-left: 5px solid #dc2626;
+        }
+
+        /* List Items */
+        .item-card {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            background: white;
+            border: 1px solid #f1f5f9;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .item-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .adv-card:hover { border-color: #86efac; background-color: #f0fdf4; }
+        .limit-card:hover { border-color: #fca5a5; background-color: #fef2f2; }
+
+        .icon-box {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 14px;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .icon-adv { background-color: #dcfce7; color: #16a34a; }
+        .icon-limit { background-color: #fee2e2; color: #dc2626; }
+
+        .item-title {
+            font-weight: 700;
+            color: #334155;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .item-desc {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        /* Divider */
+        .divider {
+            position: absolute;
+            left: 50%;
+            top: 10%;
+            bottom: 10%;
+            width: 1px;
+            background-color: #e2e8f0;
+            transform: translateX(-50%);
+        }
+        
+        .divider-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 50%;
+            color: #94a3b8;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Pattern -->
+<div class="absolute inset-0 pattern-bg z-0 pointer-events-none"></div>
+<!-- Top Decoration Bar -->
+<div class="w-full h-2 bg-cyber-blue relative z-10">
+<div class="absolute top-0 right-0 h-full w-1/4 bg-cyber-red"></div>
+</div>
+<!-- Header -->
+<header class="px-16 pt-8 pb-4 z-10 flex justify-between items-end border-b border-gray-100 bg-white bg-opacity-90">
+<div>
+<h1 class="text-4xl font-extrabold cyber-blue hero-text tracking-tight uppercase">Advantages &amp; Limitations</h1>
+<div class="h-1.5 w-24 bg-cyber-red mt-2 rounded-full"></div>
+</div>
+<div class="flex items-center text-gray-400">
+<i class="fas fa-tasks mr-2"></i>
+<span class="text-sm font-semibold uppercase tracking-wider">Critical Analysis</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-16 py-8 z-10 relative">
+<!-- Central Divider -->
+<div class="divider"></div>
+<div class="divider-icon">
+<i class="fas fa-balance-scale"></i>
+</div>
+<div class="grid grid-cols-2 gap-16 h-full">
+<!-- Left Column: Advantages -->
+<div class="flex flex-col h-full">
+<div class="col-header header-adv">
+<p>System Strengths</p>
+<i class="fas fa-thumbs-up"></i>
+</div>
+<div class="flex-1 overflow-y-auto pr-2">
+<!-- Advantage 1 -->
+<div class="item-card adv-card">
+<div class="icon-box icon-adv">
+<i class="fas fa-check"></i>
+</div>
+<div>
+<p class="item-title">Deterministic Results</p>
+<p class="item-desc">Exact hash matching ensures 100% confidence for known signatures.</p>
+</div>
+</div>
+<!-- Advantage 2 -->
+<div class="item-card adv-card">
+<div class="icon-box icon-adv">
+<i class="fas fa-memory"></i>
+</div>
+<div>
+<p class="item-title">Low Resource Overhead</p>
+<p class="item-desc">Operates efficiently on 128 MB RAM, ideal for older hardware.</p>
+</div>
+</div>
+<!-- Advantage 3 -->
+<div class="item-card adv-card">
+<div class="icon-box icon-adv">
+<i class="fas fa-bolt"></i>
+</div>
+<div>
+<p class="item-title">Rapid Detection Speed</p>
+<p class="item-desc">~8ms per file processing allows real-time system scanning.</p>
+</div>
+</div>
+<!-- Advantage 4 -->
+<div class="item-card adv-card">
+<div class="icon-box icon-adv">
+<i class="fas fa-file-code"></i>
+</div>
+<div>
+<p class="item-title">Transparent &amp; Auditable</p>
+<p class="item-desc">Open-source Python code allows full security auditing.</p>
+</div>
+</div>
+<!-- Advantage 5 -->
+<div class="item-card adv-card">
+<div class="icon-box icon-adv">
+<i class="fas fa-wifi"></i>
+</div>
+<div>
+<p class="item-title">Fully Offline Capable</p>
+<p class="item-desc">No dependency on cloud servers; ensures data privacy.</p>
+</div>
+</div>
+<!-- Advantage 6 -->
+<div class="item-card adv-card">
+<div class="icon-box icon-adv">
+<i class="fas fa-piggy-bank"></i>
+</div>
+<div>
+<p class="item-title">Cost-Effective</p>
+<p class="item-desc">Free to deploy with zero licensing costs for organizations.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Limitations -->
+<div class="flex flex-col h-full">
+<div class="col-header header-limit">
+<p>Current Constraints</p>
+<i class="fas fa-thumbs-down"></i>
+</div>
+<div class="flex-1 overflow-y-auto pr-2">
+<!-- Limitation 1 -->
+<div class="item-card limit-card">
+<div class="icon-box icon-limit">
+<i class="fas fa-times"></i>
+</div>
+<div>
+<p class="item-title">No Zero-Day Detection</p>
+<p class="item-desc">Cannot identify new malware not present in the database.</p>
+</div>
+</div>
+<!-- Limitation 2 -->
+<div class="item-card limit-card">
+<div class="icon-box icon-limit">
+<i class="fas fa-random"></i>
+</div>
+<div>
+<p class="item-title">Polymorphic Challenges</p>
+<p class="item-desc">High mutation rates in malware require frequent DB updates.</p>
+</div>
+</div>
+<!-- Limitation 3 -->
+<div class="item-card limit-card">
+<div class="icon-box icon-limit">
+<i class="fas fa-database"></i>
+</div>
+<div>
+<p class="item-title">Database Maintenance</p>
+<p class="item-desc">Local signature DB grows continuously, needing management.</p>
+</div>
+</div>
+<!-- Limitation 4 -->
+<div class="item-card limit-card">
+<div class="icon-box icon-limit">
+<i class="fas fa-exclamation-triangle"></i>
+</div>
+<div>
+<p class="item-title">False Positive Rate (0.5%)</p>
+<p class="item-desc">Fuzzy matching tier may occasionally flag legitimate files.</p>
+</div>
+</div>
+<!-- Limitation 5 -->
+<div class="item-card limit-card">
+<div class="icon-box icon-limit">
+<i class="fas fa-folder-open"></i>
+</div>
+<div>
+<p class="item-title">Filesystem Access</p>
+<p class="item-desc">Requires read permissions which may be restricted by OS.</p>
+</div>
+</div>
+<!-- Limitation 6 -->
+<div class="item-card limit-card">
+<div class="icon-box icon-limit">
+<i class="fas fa-box-open"></i>
+</div>
+<div>
+<p class="item-title">Static Analysis Only</p>
+<p class="item-desc">Cannot detect malicious behavior at runtime (in-memory).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-gray-50 border-t border-gray-200 py-4 px-16 flex items-center justify-between z-10">
+<p class="text-xs text-gray-400 font-medium">Malware Detection System | 2025-2026</p>
+<div class="flex space-x-2">
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-cyber-blue"></div>
+</div>
+</footer>
+</div>
+</body>
+</html>

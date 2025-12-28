@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Results &amp; Performance</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+<style>
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Custom Colors */
+        .cyber-blue { color: #0D3B66; }
+        .bg-cyber-blue { background-color: #0D3B66; }
+        .cyber-red { color: #C1121F; }
+        .bg-cyber-red { background-color: #C1121F; }
+        .text-cyber-red { color: #C1121F; }
+        .border-cyber-blue { border-color: #0D3B66; }
+        .border-cyber-red { border-color: #C1121F; }
+        
+        .hero-text { font-family: 'Montserrat', sans-serif; }
+        .mono-text { font-family: 'Roboto Mono', monospace; }
+        
+        .pattern-bg {
+            background-image: radial-gradient(#0D3B66 0.5px, transparent 0.5px), radial-gradient(#0D3B66 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.03;
+        }
+
+        /* Test Environment Panel */
+        .env-panel {
+            background-color: #f8fafc;
+            border-left: 4px solid #0D3B66;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .tech-pill {
+            background-color: #e2e8f0;
+            color: #475569;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* Metrics Table */
+        .metrics-table {
+            border-collapse: separate;
+            border-spacing: 0 8px;
+            width: 100%;
+        }
+
+        .metrics-row {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .metrics-row:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border-left: 4px solid #C1121F;
+        }
+
+        .metrics-row td {
+            padding: 16px 20px;
+        }
+        
+        .metrics-row td:first-child {
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+        }
+        
+        .metrics-row td:last-child {
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        .stat-value {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.0rem;
+        }
+
+        .progress-bg {
+            background-color: #e2e8f0;
+            border-radius: 9999px;
+            height: 5px;
+            width: 100px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Pattern -->
+<div class="absolute inset-0 pattern-bg z-0 pointer-events-none"></div>
+<!-- Top Decoration Bar -->
+<div class="w-full h-2 bg-cyber-blue relative z-10">
+<div class="absolute top-0 right-0 h-full w-1/4 bg-cyber-red"></div>
+</div>
+<!-- Header -->
+<header class="px-16 pt-8 pb-4 z-10 flex justify-between items-end border-b border-gray-100 bg-white bg-opacity-90">
+<div>
+<h1 class="text-4xl font-extrabold cyber-blue hero-text tracking-tight uppercase">Results &amp; Performance</h1>
+<div class="h-1.5 w-24 bg-cyber-red mt-2 rounded-full"></div>
+</div>
+<div class="flex items-center text-gray-400">
+<i class="fas fa-chart-line mr-2"></i>
+<span class="text-sm font-semibold uppercase tracking-wider">Evaluation Metrics</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-16 py-6 z-10 flex flex-col">
+<!-- Test Environment Panel -->
+<div class="env-panel rounded-r-lg p-5 mb-8 flex flex-col">
+<div class="flex items-center mb-3">
+<i class="fas fa-server text-cyber-blue mr-3 text-lg"></i>
+<h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest">Test Environment Specification</h3>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex space-x-4">
+<div class="flex items-center">
+<div class="w-8 h-8 rounded bg-blue-100 flex items-center justify-center mr-3 text-blue-700">
+<i class="fas fa-microchip"></i>
+</div>
+<div>
+<p class="text-xs text-gray-500">Processor</p>
+<p class="text-sm font-bold text-gray-800">Intel i7-10700K</p>
+</div>
+</div>
+<div class="w-px h-8 bg-gray-200"></div>
+<div class="flex items-center">
+<div class="w-8 h-8 rounded bg-blue-100 flex items-center justify-center mr-3 text-blue-700">
+<i class="fas fa-memory"></i>
+</div>
+<div>
+<p class="text-xs text-gray-500">Memory</p>
+<p class="text-sm font-bold text-gray-800">16GB DDR4</p>
+</div>
+</div>
+<div class="w-px h-8 bg-gray-200"></div>
+<div class="flex items-center">
+<div class="w-8 h-8 rounded bg-blue-100 flex items-center justify-center mr-3 text-blue-700">
+<i class="fas fa-database"></i>
+</div>
+<div>
+<p class="text-xs text-gray-500">Dataset</p>
+<p class="text-sm font-bold text-gray-800">250k Signatures / 10k Files</p>
+</div>
+</div>
+</div>
+<div class="tech-pill border border-gray-300">
+<i class="fab fa-python mr-2"></i> Python 3.9 Implementation
+                    </div>
+</div>
+</div>
+<!-- Content Grid: Chart & Table -->
+<div class="grid grid-cols-12 gap-8 flex-1">
+<!-- Left Column: Primary KPI (Accuracy) -->
+<div class="col-span-5 flex flex-col">
+<div class="bg-white rounded-xl shadow-lg border border-gray-100 p-6 flex-1 flex flex-col items-center justify-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-green-400 to-blue-500"></div>
+<h3 class="text-xl font-bold text-gray-700 mb-2">Detection Accuracy</h3>
+<!-- EChart Container -->
+<div class="w-full h-64" id="accuracyGauge"></div>
+<div class="text-center mt-2">
+<p class="text-5xl font-extrabold text-cyber-blue hero-text">99.2%</p>
+<p class="text-sm text-green-500 font-medium mt-1"><i class="fas fa-arrow-up mr-1"></i>vs 95% Baseline</p>
+</div>
+<p class="text-xs text-gray-400 text-center mt-6 px-4">
+                            High precision achieved through tiered SHA-256 and MD5 validation layers.
+                        </p>
+</div>
+</div>
+<!-- Right Column: Metrics Table -->
+<div class="col-span-7 flex flex-col justify-center">
+<table class="metrics-table">
+<tbody>
+<!-- Metric 1: False Positive -->
+<tr class="metrics-row">
+<td class="w-1/3">
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center mr-3 text-cyber-red">
+<i class="fas fa-exclamation-triangle"></i>
+</div>
+<div>
+<p class="text-xs text-gray-500 font-bold uppercase">Error Rate</p>
+<p class="text-sm font-bold text-gray-800">False Positives</p>
+</div>
+</div>
+</td>
+<td class="w-1/3 text-center">
+<p class="stat-value text-gray-700">0.5%</p>
+</td>
+<td class="w-1/3">
+<div class="flex items-center justify-end">
+<div class="progress-bg mr-3">
+<div class="progress-fill bg-green-500" style="width: 5%;"></div>
+</div>
+<span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded">Excellent</span>
+</div>
+</td>
+</tr>
+<!-- Metric 2: Processing Speed -->
+<tr class="metrics-row">
+<td>
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center mr-3 text-blue-600">
+<i class="fas fa-tachometer-alt"></i>
+</div>
+<div>
+<p class="text-xs text-gray-500 font-bold uppercase">Throughput</p>
+<p class="text-sm font-bold text-gray-800">Processing Speed</p>
+</div>
+</div>
+</td>
+<td class="text-center">
+<p class="stat-value text-cyber-blue">45 MB/s</p>
+</td>
+<td>
+<div class="flex items-center justify-end">
+<div class="progress-bg mr-3">
+<div class="progress-fill bg-blue-500" style="width: 85%;"></div>
+</div>
+<span class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded">Fast</span>
+</div>
+</td>
+</tr>
+<!-- Metric 3: Detection Time -->
+<tr class="metrics-row">
+<td>
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center mr-3 text-indigo-600">
+<i class="fas fa-stopwatch"></i>
+</div>
+<div>
+<p class="text-xs text-gray-500 font-bold uppercase">Latency</p>
+<p class="text-sm font-bold text-gray-800">Avg. Detection Time</p>
+</div>
+</div>
+</td>
+<td class="text-center">
+<p class="stat-value text-gray-700">8 - 13 ms</p>
+</td>
+<td>
+<div class="flex items-center justify-end">
+<div class="progress-bg mr-3">
+<div class="progress-fill bg-indigo-500" style="width: 95%;"></div>
+</div>
+<span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded">Real-time</span>
+</div>
+</td>
+</tr>
+<!-- Metric 4: Memory Usage -->
+<tr class="metrics-row">
+<td>
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center mr-3 text-purple-600">
+<i class="fas fa-hdd"></i>
+</div>
+<div>
+<p class="text-xs text-gray-500 font-bold uppercase">Resources</p>
+<p class="text-sm font-bold text-gray-800">Memory Footprint</p>
+</div>
+</div>
+</td>
+<td class="text-center">
+<p class="stat-value text-gray-700">128 MB</p>
+</td>
+<td>
+<div class="flex items-center justify-end">
+<div class="progress-bg mr-3">
+<div class="progress-fill bg-purple-500" style="width: 20%;"></div>
+</div>
+<span class="text-xs font-bold text-purple-600 bg-purple-50 px-2 py-1 rounded">Low</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-gray-50 border-t border-gray-200 py-4 px-16 flex items-center justify-between z-10">
+<p class="text-xs text-gray-400 font-medium">Malware Detection System | 2025-2026</p>
+<div class="flex space-x-2">
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-gray-300"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-cyber-blue"></div>
+</div>
+</footer>
+<!-- ECharts Initialization Script -->
+<script>
+            document.addEventListener('DOMContentLoaded', function() {
+                var chartDom = document.getElementById('accuracyGauge');
+                var myChart = echarts.init(chartDom);
+                var option;
+
+                option = {
+                    series: [
+                        {
+                            type: 'gauge',
+                            startAngle: 180,
+                            endAngle: 0,
+                            min: 80,
+                            max: 100,
+                            splitNumber: 4,
+                            itemStyle: {
+                                color: '#0D3B66',
+                                shadowColor: 'rgba(0,138,255,0.45)',
+                                shadowBlur: 10,
+                                shadowOffsetX: 2,
+                                shadowOffsetY: 2
+                            },
+                            progress: {
+                                show: true,
+                                roundCap: true,
+                                width: 12
+                            },
+                            pointer: {
+                                icon: 'path://M12.8,0.7l12,40.1H0.7L12.8,0.7z',
+                                length: '12%',
+                                width: 20,
+                                offsetCenter: [0, '-60%'],
+                                itemStyle: {
+                                    color: '#C1121F'
+                                }
+                            },
+                            axisLine: {
+                                roundCap: true,
+                                lineStyle: {
+                                    width: 12
+                                }
+                            },
+                            axisTick: {
+                                splitNumber: 2,
+                                lineStyle: {
+                                    width: 2,
+                                    color: '#999'
+                                }
+                            },
+                            splitLine: {
+                                length: 12,
+                                lineStyle: {
+                                    width: 3,
+                                    color: '#999'
+                                }
+                            },
+                            axisLabel: {
+                                distance: 20,
+                                color: '#999',
+                                fontSize: 10
+                            },
+                            title: {
+                                show: false
+                            },
+                            detail: {
+                                show: false 
+                            },
+                            data: [
+                                {
+                                    value: 99.2
+                                }
+                            ]
+                        }
+                    ]
+                };
+
+                option && myChart.setOption(option);
+            });
+        </script>
+</div>
+</body>
+</html>
